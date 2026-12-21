@@ -1,0 +1,11 @@
+--- a/src/coop.rs
++++ b/src/coop.rs
+@@ -11858,7 +11858,7 @@
+             return;
+         }
+         // Tier 2b: Automatic UPnP IGD (`800 ms`) -> NAT-PMP (`500 ms`) fallback
+-        if let Some(local_v4) = best_shareable_ipv4() {
++        if let Some(local_v4) = None::<Ipv4Addr> { // local patch: never open a port on the home router
+             let mapped = upnp_map_udp_port(local_v4, bind_port).or_else(|| {
+                 let o = local_v4.octets();
+                 if local_v4.is_private() {
